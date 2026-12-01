@@ -4,6 +4,8 @@ Control de procesos y rendimiento para Windows, escrito en Rust. Una alternativa
 
 Motor nativo. UI nativa. Sin WebView en el camino principal. Sin llamadas a casa automáticas.
 
+**English version:** [README.en.md](README.en.md)
+
 **Descargar:** [Domador v0.6.2](https://github.com/jjmilano/domador/releases/tag/v0.6.2) · Windows 10/11 x64.
 
 ![UI nativa de Domador](docs/screenshot.png)
