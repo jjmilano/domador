@@ -8,14 +8,18 @@ It is written in Rust, with an egui/eframe UI and three binaries. There is no We
 
 ![Domador processes view](docs/screenshot.png)
 
+<!-- TODO: José, capture the Legion tab as docs/screenshot-legion.png and uncomment this line.
+     docs/ has older Legion experiments (legion-simplified.png, legion-admin.png); using one of
+     those would show a build the rest of this README no longer describes.
 ![Domador Legion view](docs/screenshot-legion.png)
+-->
 
 <!--
 Screenshots to take before publishing:
 
-1. docs/screenshot.png — Processes tab, default window size, dark theme. Show the process table with CPU and private memory columns, one row selected, and the detail card open on the right.
-2. docs/screenshot-legion.png — Legion tab. Show thermal mode, both fan RPMs, CPU/GPU temperatures, the CPU long/short power limits, and the 10-point fan table in one frame.
-3. docs/screenshot-telemetry.png — Telemetry section with a 60-minute CPU/GPU temperature chart and the fan curve summary visible.
+1. docs/screenshot.png: Processes tab, default window size, dark theme. Show the process table with CPU and private memory columns, one row selected, and the detail card open on the right.
+2. docs/screenshot-legion.png: Legion tab. Show thermal mode, both fan RPMs, CPU/GPU temperatures, the CPU long/short power limits, and the 10-point fan table in one frame.
+3. docs/screenshot-telemetry.png: Telemetry section with a 60-minute CPU/GPU temperature chart and the fan curve summary visible.
 
 Use 100% scaling and a neutral desktop background. Do not show a machine name, user name or serial number.
 -->
@@ -73,7 +77,7 @@ Every write follows the same rules:
 3. It re-reads the value when it can and reports whether the firmware confirmed it.
 4. The fan table is only written if a real stock table could be read first. If there is no backup, the write is refused; the app does not invent a table.
 
-The fan table is 10 integers in the firmware's 1–10 levels, packed into the 64-byte `FanTable` structure (`FSTM`, `FSID`, `FSTL`, then ten little-endian `u16` values). These are levels, not RPM and not percentages. CPU power limits are validated against the `min`, `max` and `step` the firmware reports, and out-of-range values are rejected with the exact range.
+The fan table is 10 integers in the firmware's 1-10 levels, packed into the 64-byte `FanTable` structure (`FSTM`, `FSID`, `FSTL`, then ten little-endian `u16` values). These are levels, not RPM and not percentages. CPU power limits are validated against the `min`, `max` and `step` the firmware reports, and out-of-range values are rejected with the exact range.
 
 ### Sensors and telemetry
 
@@ -108,7 +112,7 @@ The BIOS on this machine returns 0 for `GetCPUTemp`, so `src/cputemp.rs` reads t
 - **One machine is verified.** Development and testing happened on a Legion 5 Pro 16ACH6H (82JQ) with BIOS GKCN65WW. Other Legion models expose different WMI classes and different firmware limits. Detection is defensive, but I cannot claim support for hardware I have not run.
 - **Admin is required for the Legion panel.** Without elevation, Windows blocks EC reads and writes. The UI shows a limited state instead of inventing values.
 - **Gen 6 fan control is partial.** On this BIOS, `Fan_Set_FullSpeed` can be ignored and the fan table is not writable over WMI. The app detects the ignored write and says so, but it cannot force the fans. Legion Fan Control remains the owner of the curve on this generation, which is why Modo Jefe protects it.
-- **The "fan curve" is a 10-level firmware table, not temperature-to-RPM.** There is no per-temperature editor and no independent RPM target. The levels are whatever the firmware means by 1–10.
+- **The "fan curve" is a 10-level firmware table, not temperature-to-RPM.** There is no per-temperature editor and no independent RPM target. The levels are whatever the firmware means by 1-10.
 - **The write path is guarded but not proven on a second unit.** Every write is re-read when the firmware allows it, and the 64-byte format has unit tests, but I have not validated fan and CPU-limit writes across multiple BIOS revisions. <!-- TODO: confirm -->
 - **No battery charge limit, no hybrid/dGPU/MUX switch, no keyboard RGB and no BIOS settings.** These are common Legion features and they are not implemented.
 - **No CPU undervolt.** The 5800H does not expose per-core Curve Optimizer in this platform, so Domador only moves power limits. GPU undervolt and overclock stay in Afterburner.
